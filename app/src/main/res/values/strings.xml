@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">La Granja de Vero</string>
+    <string name="widget_desc">Avance de Vero: estrellas y juegos de hoy</string>
 </resources>

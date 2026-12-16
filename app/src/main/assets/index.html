@@ -1927,4 +1927,13 @@ vistaInicio();
 
 </script>
 
-</body></html>
+<script>
+(function(){if(!window.AndroidApp||!AndroidApp.avance)return;
+ function enviar(){try{const h=hoy(),pf=perfil();let n=0;
+   const vistos=new Set();for(const k in S.res)S.res[k].forEach(x=>{if(x.fecha===h)vistos.add(k+"-"+(x.nivel||1))});
+   ["prax","prod","caa"].forEach(k=>{if((S[k]||[]).some(x=>x.fecha===h))vistos.add(k)});n=vistos.size;
+   const pr=premio(pf.estrellas||0);AndroidApp.avance(pf.estrellas||0,n,h,pr?pr.e:"")}catch(e){}}
+ const orig=save;save=function(){const r=orig.apply(this,arguments);enviar();return r};
+ enviar();document.addEventListener("visibilitychange",()=>{if(document.hidden)enviar()});
+})();
+</script></body></html>

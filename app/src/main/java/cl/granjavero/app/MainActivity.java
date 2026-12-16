@@ -140,6 +140,16 @@ public class MainActivity extends Activity {
     }
 
     private class PuenteApp {
+        /** Recibe el avance desde la app web y actualiza el widget. */
+        @JavascriptInterface
+        public void avance(int estrellas, int juegosHoy, String fecha, String premio) {
+            getSharedPreferences(WidgetAvance.PREFS, MODE_PRIVATE).edit()
+                    .putInt("estrellas", estrellas).putInt("juegosHoy", juegosHoy)
+                    .putString("fecha", fecha).putString("premio", premio == null ? "" : premio)
+                    .apply();
+            WidgetAvance.refrescar(MainActivity.this);
+        }
+
         /** Guarda el respaldo en la carpeta Descargas. Devuelve un mensaje para la app. */
         @JavascriptInterface
         public String guardar(String nombre, String contenido) {
