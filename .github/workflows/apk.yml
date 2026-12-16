@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -24,3 +27,10 @@ jobs:
         with:
           name: LaGranjaDeVero-apk
           path: LaGranjaDeVero.apk
+      - name: Publicar descarga directa
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ultima --yes --cleanup-tag || true
+          gh release create ultima LaGranjaDeVero.apk --title "La Granja de Vero (última versión)" --notes "APK para instalar en Android." --target main
